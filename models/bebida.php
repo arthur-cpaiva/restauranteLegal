@@ -1,55 +1,51 @@
 <?php
 
 namespace RestauranteLegal\Models;
-
-class Bebidas
-{
-
+ 
+class Bebida {
     private int $idBebida;
     private string $nomeBebida;
-    private string $descricao;
+    private string $volume;
+    private bool $alcoolico = false;
     private float $preco;
-
-    private string $tabela = "prato";
-
+    private string $tabela = "bebidas";
+ 
     public function __construct(
         int $id,
         string $nome,
-        string $descricao,
+        string $volume,
+        bool   $alcoolico,
         float $preco
+       
     ) {
         $this->idBebida = $id;
         $this->nomeBebida = $nome;
-        $this->descricao = $descricao;
+        $this->volume = $volume;
+        $this->alcoolico = $alcoolico;
         $this->preco = $preco;
     }
-
-    public function getNomeBebida(): string
-    {
+ 
+    public function getnomeBebida(): string {
         return $this->nomeBebida;
     }
-
-    public function getDescricao(): string
-    {
-        return $this->descricao;
+    public function getVolume(): string {
+        return $this->volume;
     }
-    public function getPrecoFormatado(): string
-    {
-        return "R$ " . number_format($this->preco, 2);
+    public function getAlcoolicoTexto(): string {
+        return $this->alcoolico ? "Sim" : "Não";
     }
-
-    public function getidPrato(): int
-    {
-        return $this->idPrato;
+ 
+    public function getPrecoFormatado(): string {
+        return "R$" . number_format($this->preco, 2);
     }
-
-
-    public function getPratoHTML(): string
-    {
-        return
-        "Id: " . $this->getIdPrato() . "<br>
-        Nome do Prato: " . $this->getNomePrato() . "<br>
-        Descrição: " . $this->getDescricao() . "<br>
-        Preço: " . $this->getPrecoFormatado();
+    public function getIdBebida(): int {
+        return $this->idBebida;
     }
+    public function getBebidaHTML() : string{
+    return "Id: " . $this->getIdBebida() . "<br>
+            Nome: " . $this->getnomeBebida() . "<br>
+            Volume: " . $this->getVolume() . "<br>
+            Alcoólica: " . $this->getAlcoolicoTexto() . "<br>
+            Preço: " . $this->getPrecoFormatado() . "<br>";
+}
 }
