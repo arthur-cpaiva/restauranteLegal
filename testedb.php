@@ -1,8 +1,8 @@
 <?php
 
 require __DIR__ . "/config/Database.php";
-require __DIR__ . "/models/prato.php";
-require __DIR__ . "/models/bebida.php";
+require __DIR__ . "/models/Prato.php";
+require __DIR__ . "/models/Bebida.php";
 require __DIR__ . "/models/sobremesa.php";
 
 
@@ -30,18 +30,25 @@ echo "<br>";
 // echo minhaBebida -> getBebidaHTML();
 
 echo "Bebida <br>";
-$minhaBebida = new Bebida (1,"Coca-Cola", "350ml",0,5.99);
+$minhaBebida = new Bebida(1, "Coca-Cola", "350ml", 0, 5.99);
 echo $minhaBebida->getBebidaHTML();
 
 echo "Sobremesa <br>";
-$minhaSobremesa = new Sobremesa (1, "Pudim de Leite Condensado", "Tradicional pudim cremoso com calda de caramelo artesanal", 14.90);
+$minhaSobremesa = new Sobremesa(1, "Pudim de Leite Condensado", "Tradicional pudim cremoso com calda de caramelo artesanal", 14.90);
 echo $minhaSobremesa->getSobremesaHTML();
 
 echo "=====Segundo Prato===== <br>";
 
 try {
-    $meuSegundoPrato = new Prato (2,"Lasanha", "Deliciosa lasanha à bolonhesa", 55.90);
+    $meuSegundoPrato = new Prato(2, "Lasanha", "Deliciosa lasanha à bolonhesa", 55.90);
     echo $meuSegundoPrato->getPratoHTML();
+} catch (\Throwable $th) {
+    echo $th->getMessage();
+}
+
+try {
+    $minhaSegundaBebida = new Bebida(2, "Guaraná", "350ml", 0, 5.99);
+    echo $minhaSegundaBebida->getBebidaHTML();
 } catch (\Throwable $th) {
     echo $th->getMessage();
 }
