@@ -8,7 +8,7 @@ class Bebida
 {
     private int $idBebida;
     private string $nomeBebida;
-    private string $volume;
+    private int $volume;
     private bool $alcoolico = false;
     private float $preco;
     private string $tabela = "bebidas";
@@ -16,7 +16,7 @@ class Bebida
     public function __construct(
         int $id,
         string $nome,
-        string $volume,
+        int $volume,
         bool $alcoolico,
         float $preco
 
@@ -32,7 +32,7 @@ class Bebida
     {
         return $this->nomeBebida;
     }
-    public function getVolume(): string
+    public function getVolume(): int
     {
         return $this->volume;
     }
@@ -55,34 +55,32 @@ class Bebida
     {
         $this->idBebida = $pId;
     }
-    public function setNomeBebida(string $pNomeBebida): void
+    public function setnomeBebida(string $pNomeBebida): void
     {
         //não pode ser vazio    
         //ao menos 3 caracteres
         if ($pNomeBebida == "") {
-            throw new Exception("O nome do prato precisa ser preenchido");
+            throw new Exception("O nome da bebida precisa ser preenchido");
         } else if (strlen($pNomeBebida) < 3) {
-            throw new Exception("O nome do prato precisa ter ao menos 03 caracteres");
+            throw new Exception("O nome do bebida precisa ter ao menos 03 caracteres");
         }
         $this->nomeBebida = $pNomeBebida;
     }
 
-    public function setVolume(string $pVolume): void
+    public function setvolume(int $pVolume): void
     {
         //O volume da bebida deve ser maior que 200
-        if ($pVolume(strlen($pVolume) > 200)) {
+        if ($pVolume <= 200) {
             throw new Exception("O Volume da bebida precisa ser maior que 200 ml");
         }
         $this->volume = $pVolume;
     }
 
-    public function setAlcoolico(bool $pAlcoolico): bool
+    public function setalcoolico(bool $pAlcoolico): void
     {
         //O valor de alcoolico deve ser TRUE ou FALSE
-        if ($pAlcoolico == "Sim") {
-            return TRUE;
-        }
-        return FALSE;
+        //O bool já define o tipo esperado, não é necessário utilizar ou 'if' ou um '||', comparando os dois valores.
+        $this->alcoolico = $pAlcoolico;
     }
 
     public function setPreco(float $pPreco): void
@@ -101,5 +99,5 @@ class Bebida
              Volume: " . $this->getVolume() . "<br>
              Alcoolico: " . $this->getAlcoolico() . "<br>
              Preço: " . $this->getPrecoFormatado();
-             }
     }
+}

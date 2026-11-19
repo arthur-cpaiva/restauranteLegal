@@ -15,27 +15,31 @@ $meuBancoDeDados = new Database();
 $minhaConexao = $meuBancoDeDados->conectar();
 
 
-if (is_string($meuBancoDeDados)) {
+
+if (is_string($minhaConexao)) {
     echo $minhaConexao;
 } else {
+    //echo "Conectou! <br>";
 }
 
 
 $meuPrato = new Prato(1, "Feijoada", "Deliciosa Feijoada", 45.99);
 
 echo $meuPrato->getPratoHTML();
-echo "<br>";
+echo "<br><br>";
 
-// $minhaBebida = new Bebida().
-// echo minhaBebida -> getBebidaHTML();
+//$minhaBebida = new Bebida();
+//echo $minhaBebida -> getBebidaHTML();
 
 echo "Bebida <br>";
-$minhaBebida = new Bebida(1, "Coca-Cola", "350ml", 0, 5.99);
+$minhaBebida = new Bebida(1, "Coca-Cola", 350, 0, 5.99);
 echo $minhaBebida->getBebidaHTML();
+echo "<br><br>";
 
 echo "Sobremesa <br>";
 $minhaSobremesa = new Sobremesa(1, "Pudim de Leite Condensado", "Tradicional pudim cremoso com calda de caramelo artesanal", 14.90);
 echo $minhaSobremesa->getSobremesaHTML();
+echo "<br>";
 
 echo "=====Segundo Prato===== <br>";
 
@@ -45,10 +49,17 @@ try {
 } catch (\Throwable $th) {
     echo $th->getMessage();
 }
-
+echo "<br> ======Segunda Bebida===== <br>";
 try {
-    $minhaSegundaBebida = new Bebida(2, "Guaraná", "350ml", 0, 5.99);
+    $minhaSegundaBebida = new Bebida(2, "Guaraná", 350, 0, 5.99);
     echo $minhaSegundaBebida->getBebidaHTML();
+} catch (\Throwable $th) {
+    echo $th->getMessage();
+}
+echo "<br>======Segunda Sobremesa====== <br>";
+try {
+    $minhaSegundaSobremesa = new Sobremesa(2, "Petit Gateau", "Delicoso petit gateau com chocolate Suíço", 15.90);
+    echo $minhaSegundaSobremesa->getSobremesaHTML();
 } catch (\Throwable $th) {
     echo $th->getMessage();
 }
