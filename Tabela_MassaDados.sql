@@ -38,15 +38,6 @@ VALUES
         'Costela ao molho barbecue. Acompanha arroz e cebola à milanesa',
         59.99
     );
-    
-    CREATE TABLE
-    bebida (
-        idBebida INT AUTO_INCREMENT PRIMARY KEY,
-        nomeBebida VARCHAR(100) NOT NULL UNIQUE,
-        volume VARCHAR (5) NOT NULL,
-        alcoolico BOOLEAN,
-        preco numeric(6, 2) NOT NULL
-    );
 
 /* BEBIDA */
  
@@ -103,7 +94,7 @@ validadeMarmita DATE
 INSERT INTO MARMITA
 (pratoMarmita, precoMarmita,validadeMarmita)
 VALUES
-('File de Frango com Fritas', 23.99, '2026/11/25'),
-('Peixe ao Molho', 18.99, '2026/11/22'),
+('File de Frango com Fritas', 23.99, '2026/11/29'),
+('Peixe ao Molho', 18.99, '2026/11/25'),
 ('Nhoque com Almôndegas', 30.99, '2026/11/28');    
     

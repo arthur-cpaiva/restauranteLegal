@@ -11,7 +11,7 @@ class Prato
     private string $nomePrato;
     private string $descricao;
     private float $preco;
-    private string $tabela = "pratos";
+   
  
     //Construtor
     public function __construct(

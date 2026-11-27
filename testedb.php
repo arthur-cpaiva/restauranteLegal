@@ -4,12 +4,14 @@ require __DIR__ . "/config/Database.php";
 require __DIR__ . "/models/Prato.php";
 require __DIR__ . "/models/Bebida.php";
 require __DIR__ . "/models/sobremesa.php";
+require __DIR__ . "/models/marmita.php";
 
 
 use RestauranteLegal\Config\Database;
 use RestauranteLegal\Models\Prato;
 use RestauranteLegal\Models\Bebida;
 use RestauranteLegal\Models\Sobremesa;
+use RestauranteLegal\Models\Marmita;
 
 $meuBancoDeDados = new Database();
 $minhaConexao = $meuBancoDeDados->conectar();
@@ -49,6 +51,7 @@ try {
 } catch (\Throwable $th) {
     echo $th->getMessage();
 }
+
 echo "<br> ======Segunda Bebida===== <br>";
 try {
     $minhaSegundaBebida = new Bebida(2, "Guaraná", 350, 0, 5.99);
@@ -56,10 +59,19 @@ try {
 } catch (\Throwable $th) {
     echo $th->getMessage();
 }
+
 echo "<br>======Segunda Sobremesa====== <br>";
 try {
     $minhaSegundaSobremesa = new Sobremesa(2, "Petit Gateau", "Delicoso petit gateau com chocolate Suíço", 15.90);
     echo $minhaSegundaSobremesa->getSobremesaHTML();
+} catch (\Throwable $th) {
+    echo $th->getMessage();
+}
+
+echo "<br>====== Marmita ======</br>";
+try {
+    $minhaMarmita = new Marmita (1, "Frango a Parmegiana com fritas", 24.90, new Datetime ("2026-11-27")); //sempre inserir "new datetime" ao incluir uma data na tabela
+    echo $minhaMarmita->getMarmitaHTML();
 } catch (\Throwable $th) {
     echo $th->getMessage();
 }

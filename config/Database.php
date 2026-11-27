@@ -11,7 +11,7 @@ class Database
     private string $user = 'root';
     private string $pwd = 'usbw';
     private string $port = '3311';
-    private $conexao;
+    private ?PDO $conexao;
 
     public function conectar()
     {
@@ -32,5 +32,6 @@ class Database
                 JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
             );
         }
+        return $this->conexao;
     }
 }
