@@ -6,13 +6,14 @@ use PDO;
 
 class PratoDAO
 {
-    private PDO $db;
+    private ?PDO $db;
 
     private string $tabela = "pratos";
 
-    public function __construct(PDO $conexao)
+    public function __construct(PDO|string $conexao)
     {
         $this->db = $conexao;
+
     }
 
 

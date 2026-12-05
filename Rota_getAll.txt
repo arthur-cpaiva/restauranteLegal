@@ -1,0 +1,376 @@
+Atividade 01 - Compreendendo a rota
+
+Objetivo
+
+Compreender a finalidade da rota.
+
+<b>Passos</b>
+
+Analise o código e responda:
+1. O que o nome getall.php sugere que essa rota faz?
+2. Quais informações você espera receber ao acessar essa rota?
+3. Quem poderia utilizar essa API dentro de um sistema de restaurante?
+4. Um aplicativo de delivery poderia utilizar essa rota? Por quê?
+
+Entrega
+
+As perguntas respondidas e o papel desta rota de API no sistema.
+
+Respostas:
+
+1 - Pega todas as informações dos pratos cadastrados.
+2 - Os dados de cada prato.
+3 - Menus, tela do cliente, tela do funcionário(gestão de pedidos).
+4 - Sim. Para guardar informações dos pratos cadastrados e pedidos.
+
+===================================================================================
+
+Atividade 2 - Testando a rota
+
+Objetivo
+
+Visualizar uma resposta real de uma API.
+
+Passos
+1. Execute o projeto.
+2. Acesse:
+http://localhost/restaurantelegal/api/prato/getall.php
+(atentar para o nome de suas pastas e sua porta)
+3. Observe a resposta.
+
+Responder as seguintes questões
+1. O navegador mostrou uma página HTML ou um JSON?
+2. Quantos pratos foram retornados?
+3. Quais campos cada prato possui?
+4. Por que uma API geralmente retorna JSON em vez de HTML?
+
+Respostas:
+
+1 - Um JSON.
+2 - 5 pratos.
+3 - ID, nome, descrição e preço.
+4 - Porque é a forma mais fácil para troca de informações entre sistemas. (mobile, web)
+
+==========================================================================================
+
+Atividade 3 - Analisando os Headers
+
+Objetivo
+Entender a função dos cabeçalhos HTTP.
+
+Passos
+
+Analisar as linhas abaixo no código e responder
+header("Access-Control-Allow-Origin: *");
+header("Content-Type: application/json; charset=UTF-8");
+
+1. O que significa o caractere *?
+2. Qual o objetivo do header Content-Type?
+3. O que aconteceria se a API retornasse JSON sem informar o conteúdo?
+4. O navegador precisa saber qual tipo de dado está recebendo? Por quê?
+
+Respostas:
+
+1 - Permite que qualquer domínio possa acessar a API.
+2 - Exibir o contéudo em JSON e permite caracteres especiais.
+3 - Poderia acarretar erros na interpretação dos dados.
+4 - Sim. Pois precisa retornar o conteúdo sem erros para o usuário. É neccesária que o navegador identifique o tipo de conteúdo que está recebendo.
+
+=========================================================================================================================================================
+
+Atividade 4 - Experimentação com Content-Type
+
+Objetivo
+
+Perceber a importância do Content-Type.
+
+Passos
+1. Comente a linha abaixo no código:
+header("Content-Type: application/json; charset=UTF-8");
+2. Execute novamente.
+3. Observe o resultado.
+
+Responda as perguntas
+1. Houve alguma diferença na exibição?
+2. O navegador entendeu corretamente a resposta?
+3. Essa alteração afetaria um aplicativo mobile?
+4. Por que definir o tipo de conteúdo é uma boa prática?
+
+Respostas:
+
+1 - Sim. Não ocorreu o reconhecimento dos caracteres especiais, além da API ter sido exibida em HTML.
+2 - Não. Não foi informada qual a formatação do código.
+3 - Depende. Alguns aplicativos interpretam nativamente as informações.
+4 - Para não ocorrer erros de caracteres.
+
+=====================================================================================================================================================
+
+Atividade 5 - Entendendo as dependências
+
+Objetivo
+
+Compreender a separação de responsabilidades.
+
+Passos
+Analise o que está sendo feito nestas linhas:
+require_once '../../Config/Database.php';
+require_once '../../DAO/PratoDAO.php';
+
+Responda as questões abaixo:
+1. O que significa require_once?
+2. Qual a responsabilidade da classe Database?
+3. Qual a responsabilidade da classe PratoDAO?
+4. Por que separar acesso ao banco da rota?
+
+Respostas:
+
+1 - Significa que o require pode ser usado uma única vez.
+2 - Configurar os parâmetros do banco de dados.
+3 - Terceiriza os comandos feitos no banco de dados, usando esses comandos no PRATODAO.
+4 - Para facilitar a manutenção do código.
+
+=========================================================================================================
+
+Atividade 6 - Simulando erro de arquivo
+
+Objetivo
+Entender problemas de dependência.
+
+Passos
+
+Altere temporariamente a linha de código abaixo de :
+require_once '../../DAO/PratoDAO.php'
+para
+require_once '../../DAO/PratoDAOErro.php';
+
+Agora, responda as perguntas:
+1. O sistema funcionou?
+2. Qual erro apareceu?
+3. A API consegue trabalhar sem o DAO?
+4. O que aconteceu com o código, por que não funcionou?
+
+Respostas:
+
+1 - Não.
+2 - HTTP Error 500.
+3 - Negativo.
+4 - Porque é necessário incluir corretamente o modelo do banco de dados.
+
+=======================================================================================================
+
+Atividade 7 - Conexão com banco
+
+Objetivo
+
+Entender o fluxo da obtenção da conexão.
+
+Passos
+Analise os códigos abaixo:
+$database = new Database();
+$db = $database->conectar();
+
+Agora responda as questões:
+
+1. O que a palavra new faz?
+2. O que a variável $db representa?
+3. O que aconteceria se a conexão falhasse?
+4. A API consegue buscar pratos sem conexão?
+
+Respostas:
+
+1 - Cria um novo objeto para a classe.
+2 - Representa a conexão com a banco de dados.
+3 - O PDO de database lançará uma mensagem, relacionada ao 'try-catch', que ocorre quando há um problema com a conexão com o banco de dados. 
+4 - Não. Pois a API precisara de uma conexão com o banco de dados.
+
+==================================================================================================================
+
+Atividade 8 - Simulando falha de conexão
+
+Objetivo
+
+Observar comportamento em caso de erro.
+
+Passos
+
+No arquivo Database, altere temporariamente a senha do banco.
+
+Agora, responda:
+1. A API funcionou?
+2. Qual mensagem apareceu?
+3. O erro foi capturado pelo bloco try/catch?
+4. Por que tratar erros é importante?
+5. Qual a vantagem de usar try/catch?
+
+Respostas:
+
+1 - Não.
+2 - "Erro: ":"Cannot assign string to property RestauranteLegal\\DAO\\PratoDAO::$db of type ?PDO".
+3 - Sim. O erro foi capturado antes de rodar PratoDAO.
+4 - Pra poder identificar o erro antes da "página quebrar". Pra garantir que o sistema continue rodando.
+5 - O 'try' executa o código. Caso tenha o erro, o catch pega e mostra o erro para  usuário.
+
+==================================================================================================================
+
+Atividade 9 - Entendendo o DAO
+
+Objetivo
+
+Compreender a chamada do método.
+
+Passos
+Analise o código abaixo:
+
+$stmt = $pratoDAO->getall();
+
+Agora responda, 
+
+1. Quem executa a consulta SQL?
+2. Quem chama a consulta no BD (o código com o select)?
+3. O que significa a variável $stmt?
+4. Por que a rota não escreve o SQL diretamente?
+5. Qual a vantagem do padrão DAO?
+
+Respostas:
+
+1 - PratoDAO.
+2 - $query.
+3 - A resposta que vem do banco.
+4 - Porque é necessário separar responsabilidades.
+5 - idem 4.
+
+==================================================================================================================
+
+Atividade 10 - Erro proposital na consulta 
+
+Objetivo 
+
+Entender exceções do banco. 
+Passos 
+
+No método getall() do PratoDAO, altere uma coluna correta para uma coluna 
+inexistente. 
+Exemplo: 
+SELECT nomePratoErro 
+
+Agora responda, 
+
+1. O que aconteceu ao executar a API? 
+2. O bloco abaixo foi utilizado? 
+catch (PDOException $e) 
+3. Qual mensagem apareceu?
+
+Reposta:
+
+1 - Deu erro.
+2 - Sim, foi executado.
+3 - A coluna não existe.
+
+===========================================================================================================
+
+Atividade 11 - Contagem de registros 
+
+Objetivo 
+
+Entender validações antes do retorno. 
+Passos 
+
+Analise o código abaixo 
+$num = $stmt->rowCount(); 
+
+Agora responda, 
+
+1. O que está sendo contado? 
+2. Por que essa contagem é importante? 
+3. O que acontece se o resultado for zero? 
+4. Qual decisão a API toma com base nessa contagem? Ela analisa o que?
+
+Respostas:
+
+1 - Conta o numero de linhas na variável.
+2 - Pra mostrar o erro para o usuário.
+3 - Nenhum prato encontrado.
+4 - Verifica se tem algo no banco pra poder exibir na tela.
+
+==============================================================================================================
+
+Atividade 12 - Simulando banco vazio 
+
+Objetivo 
+
+Entender respostas sem dados. 
+
+Passos 
+Exclua temporariamente todos os pratos da tabela. 
+Execute a rota novamente. 
+
+Responda as questões: 
+
+1. Qual código HTTP foi enviado? 
+2. Qual mensagem apareceu? 
+3. O sistema travou? 
+
+Respostas:
+
+1 - Erro 404
+2 - Não.
+3 - Não, o fluxo seguiu normalmente pelo else e devolveu uma resposta JSON válida com código 404.
+
+=====================================================================================================
+
+Atividade 13 - Construção do JSON 
+
+Objetivo 
+
+Entender como a resposta é montada. 
+
+Passos 
+
+Analisar o código abaixo 
+$prato_item = array( 
+"idPrato" => $row['idPrato'], 
+"nomePrato" => $row['nomePrato'], 
+"descricao" => $row['descricao'], 
+"preco" => $row['preco'] 
+);
+
+1. Quais propriedades cada prato possui? 
+2. Essas propriedades representam uma linha da tabela? 
+3. O JSON seria diferente se um campo fosse removido do banco de dados?
+
+Respostas:
+
+1 - idPrato, nomePrato, descricao e preco.
+2 - Sim.
+3 - Sim. Porque ele é o resultado do SELECT.
+
+====================================================================================================
+
+Atividade 14 - Códigos HTTP 
+
+Objetivo 
+
+Entender a comunicação entre cliente e servidor. 
+
+Passos 
+
+Analise os códigos 
+http_response_code(200); 
+e 
+http_response_code(404); 
+
+Perguntas 
+
+1. O que significa HTTP 200? 
+2. O que significa HTTP 404? 
+3. Em qual situação cada um é utilizado? 
+4. Um sistema mobile pode usar esse código para tomar decisões? 
+5. Por que os códigos HTTP são importantes em APIs?
+
+Respostas:
+
+1 - Indica que a requisição foi bem suceddia
+2 - Not Found, o recurso ou os registros buscados não foram encontrados.
+3 - No seu código, 200 é retornado quando $num > 0 (há registros e a lista é enviada); 404 é retornado no else quando $num é 0 (nenhum prato encontrado).
+4 - Sim, o aplicativo pode verificar o status HTTP para saber se deve exibir a lista de pratos (200) ou mostrar uma mensagem de que não há itens disponíveis (404).
+5 - Porque padronizam o resultado de cada requisição entre cliente e servidor, deixando claro quando houve sucesso, ausência de dados ou erro.

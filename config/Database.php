@@ -7,13 +7,13 @@ use PDO;
 class Database
 {
     private string $host = 'localhost';
-    private string $database = 'restaurantelegal_db';
+    private string $database = 'restaurante_legal';
     private string $user = 'root';
-    private string $pwd = 'usbw';
+    private string $pwd = 'usb';
     private string $port = '3311';
     private ?PDO $conexao;
 
-    public function conectar()
+    public function conectar(): PDO | string
     {
         $this->conexao = null;
 
